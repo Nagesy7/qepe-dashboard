@@ -26,6 +26,9 @@ export function unsign<T = any>(tok?: string | null): T | null {
   try { return JSON.parse(Buffer.from(p, "base64url").toString()); } catch { return null; }
 }
 export const randomId = (n = 12) => randomBytes(n).toString("base64url");
+// SIWS/CAIP-122 requires the nonce to be alphanumeric (>= 8 chars). base64url adds "-" and "_", which
+// strict wallets (Phantom) reject as a malformed sign-in message.
+export const randomNonce = (n = 12) => randomBytes(n).toString("hex");
 
 const ALPH = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 export function b58decode(s: string): Buffer {
