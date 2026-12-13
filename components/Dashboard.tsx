@@ -35,6 +35,9 @@ export default function Dashboard() {
 
   return (
     <div className="wrap">
+      <div className="hero">
+        <img src="/banner.webp" srcSet="/banner-750.webp 750w, /banner.webp 1500w" sizes="(max-width: 1128px) 100vw, 1100px" width={1500} height={500} alt="Quantum Pepe dissolving into pixels" fetchPriority="high" />
+      </div>
       <div className="banner">
         <span className="warn">⚠️</span>
         <span>Only official CA: <b className="mono">A5uL…5AaL</b>. <b>QEPE is not relaunching.</b> Never send tokens to anyone.</span>
@@ -44,7 +47,7 @@ export default function Dashboard() {
       </div>
 
       <div className="hdr">
-        <img className="logo" src="https://cdn.dexscreener.com/cms/images/o2ZGefUM7q8caKOB?width=200&height=200&quality=95&format=auto" alt="QEPE" />
+        <img className="logo" src="/token.webp" width={56} height={56} alt="QEPE token" />
         <div>
           <h1>Quantum Pepe · $QEPE</h1>
           <div className="sub"><span className="pulse" /> Live community dashboard · Solana</div>

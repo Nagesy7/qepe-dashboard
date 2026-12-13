@@ -1,9 +1,18 @@
 import { MINT, TOKEN_2022 } from "./config";
-const RPCS = (process.env.SOLANA_RPC_URLS || "https://api.mainnet-beta.solana.com").split(",").map(s => s.trim()).filter(Boolean);
+// Server-only module. Helius first when HELIUS_API_KEY is set, then the public RPC as fallback.
+function rpcList(): string[] {
+  const list: string[] = [];
+  const key = process.env.HELIUS_API_KEY;
+  if (key) list.push("https://mainnet.helius-rpc.com/?api-key=" + encodeURIComponent(key));
+  for (const u of (process.env.SOLANA_RPC_URLS || "https://api.mainnet-beta.solana.com").split(",").map(s => s.trim()).filter(Boolean)) list.push(u);
+  return list;
+}
 export async function rpc<T = any>(method: string, params: unknown[], timeoutMs = 45000): Promise<T> {
   let lastErr: unknown;
+  const RPCS = rpcList();
   for (let attempt = 0; attempt < 4; attempt++) {
-    const url = RPCS[attempt % RPCS.length];
+    // Spend the first two attempts on Helius if configured, then fall back.
+    const url = RPCS.length > 1 && attempt < 2 ? RPCS[0] : RPCS[RPCS.length - 1];
     try {
       const ctl = new AbortController();
       const t = setTimeout(() => ctl.abort(), timeoutMs);
@@ -12,7 +21,7 @@ export async function rpc<T = any>(method: string, params: unknown[], timeoutMs 
       const j = await r.json();
       if (j.error) throw new Error(method + ": " + JSON.stringify(j.error));
       return j.result as T;
-    } catch (e) { lastErr = e; await new Promise(r => setTimeout(r, 1500 * (attempt + 1))); }
+    } catch (e: any) { lastErr = new Error(redact(String(e?.message || e))); await new Promise(r => setTimeout(r, 1500 * (attempt + 1))); }
   }
   throw lastErr;
 }
@@ -40,4 +49,9 @@ export async function scanHolders(topN = 20): Promise<HolderScan> {
   const top = [...byOwner.entries()].sort((a, b) => b[1] - a[1]).slice(0, topN)
     .map(([k, v]) => ({ owner: b58(Buffer.from(k, "base64")), amount: v / 1e6 }));
   return { holders, accounts: res.length, top };
+}
+
+function redact(m: string) {
+  const key = process.env.HELIUS_API_KEY;
+  return (key ? m.split(key).join("***") : m).replace(/api-key=[^&\s"]+/g, "api-key=***");
 }
