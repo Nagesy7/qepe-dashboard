@@ -1,0 +1,31 @@
+{
+  "name": "Bullish Badge #4: Moon Mission",
+  "symbol": "QHOP",
+  "description": "Few frogs have hopped this far. A hidden Quantum Hop badge for Quantum Pepe (QEPE) holders. Community-built.",
+  "image": "https://qepe-dashboard.vercel.app/badges/moon-mission.png",
+  "external_url": "https://qepe-dashboard.vercel.app/play",
+  "seller_fee_basis_points": 0,
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "Bullish Badges"
+    },
+    {
+      "trait_type": "Badge",
+      "value": "Moon Mission"
+    },
+    {
+      "trait_type": "Number",
+      "value": 4
+    }
+  ],
+  "properties": {
+    "category": "image",
+    "files": [
+      {
+        "uri": "https://qepe-dashboard.vercel.app/badges/moon-mission.png",
+        "type": "image/png"
+      }
+    ]
+  }
+}

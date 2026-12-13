@@ -55,6 +55,8 @@ export default function Dashboard() {
         </div>
       </div>
 
+      <a className="cta" href="/play"><img src="/token.webp" alt="" /><div><b>Play Quantum Hop 🐸⚡</b><div className="small">Holder-only game · leaderboard · hidden Bullish Badges</div></div><span className="go">Play ▶</span></a>
+
       <div className="grid">
         <Stat k="Price" v={price(main ? Number(main.priceUsd) : null)} d={pc.h24 != null ? <span className={pc.h24 >= 0 ? "up" : "dn"}>{pctc(pc.h24)} 24h · {pctc(pc.h1)} 1h</span> : null} glow />
         <Stat k="Market cap" v={usd(mc)} d={<span className="mut">Supply {num(SUPPLY)}</span>} glow />
@@ -105,7 +107,7 @@ export default function Dashboard() {
       <HolderTrend history={holders.data?.history || []} />
 
       <div className="foot">
-        Community-built, not financial advice. Not affiliated with any exchange. Data: DexScreener, GeckoTerminal, Solana RPC.<br />
+        Community-built, not financial advice. Not affiliated with the QEPE team unless they endorse it, or with any exchange. Data: DexScreener, GeckoTerminal, Solana RPC.<br />
         Always verify the contract: <span className="mono">{MINT}</span>
       </div>
     </div>
