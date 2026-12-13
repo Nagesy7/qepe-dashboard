@@ -8,6 +8,13 @@ import { short } from "../fmt";
 
 type Board = { ok: boolean; day?: string; daily: any[]; allTime: any[] };
 type Result = { score: number; reason: string; runId?: string; newBadges?: any[]; error?: string; stats: Stats };
+async function downloadCard(runId: string) {
+  try {
+    const blob = await fetch("/api/share/" + runId).then(r => r.blob());
+    const url = URL.createObjectURL(blob); const a = document.createElement("a");
+    a.href = url; a.download = "quantum-hop-" + runId + ".png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch { window.open("/api/share/" + runId, "_blank"); }
+}
 const SITE = "https://qepe-dashboard.vercel.app";
 
 export default function PlayClient({ min }: { min: number }) {
@@ -107,6 +114,7 @@ export default function PlayClient({ min }: { min: number }) {
               <div className="links" style={{ justifyContent: "center" }}>
                 <button className="btn big" onClick={startRun}>↻ Play again</button>
                 {tweet ? <a className="btn p big" href={tweet} target="_blank" rel="noreferrer">Share on X</a> : null}
+                {result.runId ? <button className="btn big" onClick={() => downloadCard(result.runId!)}>⬇ Download card</button> : null}
               </div>
             </div></div> : null}
           </div>
